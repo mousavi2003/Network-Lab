@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>آزمایشگاه شبکه‌های کامپیوتری | دانشگاه جامع انقلاب اسلامی</title>
+    <title>آزمایشگاه امنیت سایبری و مطالعات جامعه‌شناسی | دانشگاه جامع انقلاب اسلامی</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- فونت‌های فارسی وزیرمتن و فونت فنی JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,22 +18,17 @@
                         mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        paper: {
-                            light: '#F7F5F0',
-                            card: '#EFECE6',
-                            dark: '#121211',
-                            darkCard: '#1A1A18'
+                        surface: {
+                            light: '#F4F6F9',
+                            panel: '#FFFFFF',
+                            dark: '#0E1525',
+                            darkPanel: '#162032'
                         },
-                        ink: {
-                            light: '#1C1B19',
-                            muted: '#575550',
-                            dark: '#EAE8E3',
-                            darkMuted: '#9E9B95'
-                        },
-                        accent: {
-                            DEFAULT: '#8B2635',
-                            hover: '#6E1C28',
-                            light: '#D95367'
+                        brand: {
+                            navy: '#1B365D',
+                            steel: '#2C5282',
+                            teal: '#0F766E',
+                            accent: '#38BDF8'
                         }
                     }
                 }
@@ -42,76 +36,54 @@
         }
     </script>
     <style>
-        /* لایه استایل اختصاصی (Architectural & Swiss Editorial Style) */
-        :root {
-            --grid-line: rgba(28, 27, 25, 0.06);
-        }
-        .dark {
-            --grid-line: rgba(234, 232, 227, 0.05);
-        }
-
         body {
             font-family: 'Vazirmatn', sans-serif;
-            background-color: #F7F5F0;
-            color: #1C1B19;
-            background-image: linear-gradient(to left, var(--grid-line) 1px, transparent 1px);
-            background-size: 25% 100%;
-            transition: background-color 0.3s ease, color 0.3s ease;
+            background-color: #F4F6F9;
+            color: #1E293B;
         }
         .dark body {
-            background-color: #121211;
-            color: #EAE8E3;
+            background-color: #0E1525;
+            color: #E2E8F0;
         }
-
-        .editorial-border {
-            border-color: rgba(28, 27, 25, 0.14);
+        .panel-border {
+            border-color: rgba(27, 54, 93, 0.12);
         }
-        .dark .editorial-border {
-            border-color: rgba(234, 232, 227, 0.12);
+        .dark .panel-border {
+            border-color: rgba(226, 232, 240, 0.10);
         }
-
-        .row-hover {
-            transition: background-color 0.2s ease, padding-right 0.2s ease;
+        .nav-link-active {
+            background-color: rgba(27, 54, 93, 0.08);
+            color: #1B365D;
+            border-right: 3px solid #1B365D;
         }
-        .row-hover:hover {
-            background-color: rgba(139, 38, 53, 0.04);
-        }
-        .dark .row-hover:hover {
-            background-color: rgba(217, 83, 103, 0.06);
+        .dark .nav-link-active {
+            background-color: rgba(56, 189, 248, 0.12);
+            color: #38BDF8;
+            border-right: 3px solid #38BDF8;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-accent selection:text-white">
+<body class="antialiased selection:bg-brand-navy selection:text-white">
 
-    <!-- نوار ناوبری آکادمیک -->
-    <header class="sticky top-0 z-40 bg-paper-light/90 dark:bg-paper-dark/90 backdrop-blur-md border-b editorial-border">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 group">
-                <!-- لوگوی هندسی اختصاصی -->
-                <svg class="w-7 h-7 text-accent dark:text-accent-light transition-transform duration-300 group-hover:rotate-90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="4" y="4" width="10" height="10" />
-                    <rect x="18" y="18" width="10" height="10" />
-                    <line x1="14" y1="9" x2="23" y2="9" />
-                    <line x1="23" y1="9" x2="23" y2="18" />
-                    <circle cx="9" cy="23" r="3" />
-                    <line x1="9" y1="14" x2="9" y2="20" />
-                </svg>
-                <div class="flex flex-col">
-                    <span class="font-bold text-sm sm:text-base tracking-tight leading-none">آزمایشگاه شبکه‌های کامپیوتری</span>
-                    <span class="font-mono text-[10px] text-ink-muted dark:text-ink-darkMuted mt-1">NETWORK LAB // CUIR</span>
+    <!-- نوار بالایی پورتال -->
+    <header class="sticky top-0 z-40 bg-brand-navy text-white shadow-md">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-white/10 flex items-center justify-center border border-white/20">
+                    <svg class="w-5 h-5 text-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
+                    </svg>
                 </div>
-            </a>
+                <div>
+                    <span class="font-bold text-sm sm:text-base tracking-tight block leading-none">آزمایشگاه امنیت سایبری و مطالعات جامعه‌شناسی</span>
+                    <span class="font-mono text-[10px] text-slate-300 mt-0.5 block">CYBER &amp; SOCIAL STUDIES LAB — CUIR</span>
+                </div>
+            </div>
 
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-muted dark:text-ink-darkMuted">
-                <a href="#research" class="hover:text-accent dark:hover:text-accent-light transition-colors">محورهای پژوهشی</a>
-                <a href="#infrastructure" class="hover:text-accent dark:hover:text-accent-light transition-colors">تجهیزات و سرورها</a>
-                <a href="#publications" class="hover:text-accent dark:hover:text-accent-light transition-colors">انتشارات علمی</a>
-                <a href="#people" class="hover:text-accent dark:hover:text-accent-light transition-colors">اعضای آزمایشگاه</a>
-                <a href="#contact" class="hover:text-accent dark:hover:text-accent-light transition-colors">تماس</a>
-            </nav>
-
-            <div class="flex items-center gap-2">
-                <button id="themeToggle" aria-label="تغییر تم" class="p-2 rounded border editorial-border hover:border-accent dark:hover:border-accent-light transition-colors text-ink-muted dark:text-ink-darkMuted">
+            <div class="flex items-center gap-3">
+                <span class="hidden md:inline-block text-xs text-slate-300 border-l border-white/20 pl-3">دانشگاه جامع انقلاب اسلامی</span>
+                <button id="themeToggle" aria-label="تغییر تم" class="p-1.5 rounded bg-white/10 hover:bg-white/20 transition-colors">
                     <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </button>
@@ -119,607 +91,525 @@
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-5 sm:px-8">
+    <!-- ساختار سه ستونی (نوار راست + محتوای اصلی جمع‌وجور + نوار چپ) -->
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- بخش اول: معرفی و مأموریت آزمایشگاه (Asymmetric Editorial Hero) -->
-        <section class="py-14 sm:py-20 border-b editorial-border">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-                <div class="lg:col-span-8">
-                    <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-accent dark:text-accent-light mb-5">
-                        <span class="px-2.5 py-1 bg-accent/10 dark:bg-accent-light/10 rounded">دانشگاه جامع انقلاب اسلامی</span>
-                        <span class="text-ink-muted dark:text-ink-darkMuted">/</span>
-                        <span class="text-ink-muted dark:text-ink-darkMuted">دانشکده شبکه‌های کامپیوتری</span>
+            <!-- سایدبار راست: فهرست دسترسی سریع پورتال -->
+            <aside class="lg:col-span-2 lg:sticky lg:top-20 space-y-4">
+                <nav class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg overflow-hidden shadow-xs">
+                    <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800/60 border-b panel-border text-xs font-bold text-brand-navy dark:text-brand-accent">
+                        فهرست بخش‌ها
                     </div>
-                    
-                    <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.3] mb-6">
-                        پژوهش و توسعه در معماری شبکه‌های نوین، امنیت زیرساخت و سیستم‌های توزیع‌شده
-                    </h1>
-                    
-                    <p class="text-base sm:text-lg text-ink-muted dark:text-ink-darkMuted leading-relaxed max-w-2xl mb-8">
-                        آزمایشگاه شبکه‌های کامپیوتری (Network Lab) به عنوان هسته پژوهشی دانشکده شبکه‌های کامپیوتری، با تمرکز ویژه بر امنیت شبکه‌های کامپیوتری، مجازی‌سازی و تحلیل پروتکل‌های ارتباطی، بستری برای انجام پژوهش‌های بنیادین و کاربردی دانشجویان تحصیلات تکمیلی فراهم کرده است.
-                    </p>
+                    <ul class="text-xs font-medium divide-y panel-border">
+                        <li><a href="#overview" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors nav-link-active">معرفی و مأموریت</a></li>
+                        <li><a href="#services" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">خدمات و قراردادها</a></li>
+                        <li><a href="#equipment" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">تجهیزات و زیرساخت</a></li>
+                        <li><a href="#presentations" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">ارائه‌ها و سمینارها</a></li>
+                        <li><a href="#workshops" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">کارگاه‌های آموزشی</a></li>
+                        <li><a href="#people" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">اعضای آزمایشگاه</a></li>
+                        <li><a href="#publications" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">انتشارات علمی</a></li>
+                        <li><a href="#contact" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">تماس و مکاتبه</a></li>
+                    </ul>
+                </nav>
 
-                    <div class="flex flex-wrap items-center gap-6 text-sm pt-2">
-                        <a href="#people" class="font-semibold text-accent dark:text-accent-light underline underline-offset-8 decoration-1 hover:decoration-2 transition-all">
-                            آشنایی با اعضای پژوهشی ←
-                        </a>
-                        <a href="#contact" class="text-ink-muted dark:text-ink-darkMuted hover:text-ink-light dark:hover:text-ink-dark transition-colors">
-                            مکاتبه و همکاری پژوهشی
-                        </a>
+                <!-- کارت آمار فشرده -->
+                <div class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-4 space-y-3 text-xs">
+                    <div class="font-bold text-brand-navy dark:text-brand-accent border-b panel-border pb-2">شاخص‌های آزمایشگاه</div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 dark:text-slate-400">اساتید مقیم و مدعو:</span>
+                        <span class="font-mono font-bold">4</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 dark:text-slate-400">دانشجویان فعال:</span>
+                        <span class="font-mono font-bold">6</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500 dark:text-slate-400">وضعیت سامانه:</span>
+                        <span class="text-teal-700 dark:text-teal-400 font-semibold">فعال</span>
                     </div>
                 </div>
+            </aside>
 
-                <!-- ستون کناری: وضعیت فعلی و بولتین آزمایشگاه -->
-                <aside class="lg:col-span-4 lg:border-r editorial-border lg:pr-8 pt-6 lg:pt-0 border-t lg:border-t-0">
-                    <div class="flex items-center justify-between mb-5">
-                        <h2 class="text-xs font-bold text-ink-muted dark:text-ink-darkMuted">وضعیت و بولتین آزمایشگاه</h2>
-                        <span class="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
-                            فعال
-                        </span>
-                    </div>
+            <!-- ستون مرکزی: محتوای اصلی آزمایشگاه -->
+            <main class="lg:col-span-7 space-y-5">
 
-                    <div id="newsContainer" class="space-y-5 divide-y editorial-border">
-                        <!-- رندر پویا از لایه داده -->
-                    </div>
-
-                    <div class="mt-6 pt-5 border-t editorial-border text-xs text-ink-muted dark:text-ink-darkMuted space-y-2">
-                        <div class="flex justify-between">
-                            <span>موقعیت مکانی:</span>
-                            <span class="font-medium text-ink-light dark:text-ink-dark">ساختمان جنوبی، طبقه هفتم</span>
-                        </div>
-                        <div class="flex justify-between">
-                            <span>تلفن مستقیم و داخلی:</span>
-                            <span class="font-mono text-ink-light dark:text-ink-dark" dir="ltr">021-91080984 (20777)</span>
-                        </div>
-                    </div>
-                </aside>
-            </div>
-        </section>
-
-        <!-- بخش دوم: محورهای پژوهشی -->
-        <section id="research" class="py-16 border-b editorial-border">
-            <div class="mb-10">
-                <span class="text-xs font-semibold text-accent dark:text-accent-light block mb-2">۰۱ / چشم‌انداز و مأموریت</span>
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">محورهای اصلی و زمینه‌های مطالعاتی</h2>
-            </div>
-
-            <div id="researchGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- رندر پویا از لایه داده -->
-            </div>
-        </section>
-
-        <!-- بخش سوم: تجهیزات و زیرساخت‌های سخت‌افزاری -->
-        <section id="infrastructure" class="py-16 border-b editorial-border">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-                <div>
-                    <span class="text-xs font-semibold text-accent dark:text-accent-light block mb-2">۰۲ / زیرساخت فنی</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">تجهیزات و بسترهای محاسباتی</h2>
-                </div>
-                <p class="text-sm text-ink-muted dark:text-ink-darkMuted max-w-md">
-                    فهرست منابع سخت‌افزاری موجود و برنامه‌های توسعه تجهیزات آزمایشگاهی دانشکده.
-                </p>
-            </div>
-
-            <div class="overflow-x-auto border editorial-border rounded bg-paper-card/50 dark:bg-paper-darkCard/50">
-                <table class="w-full text-right border-collapse">
-                    <thead>
-                        <tr class="border-b editorial-border text-xs font-semibold text-ink-muted dark:text-ink-darkMuted bg-paper-card dark:bg-paper-darkCard">
-                            <th class="py-3.5 px-5">بخش / سامانه</th>
-                            <th class="py-3.5 px-5">مشخصات و وضعیت فعلی</th>
-                            <th class="py-3.5 px-5">کاربرد پژوهشی</th>
-                            <th class="py-3.5 px-5">وضعیت</th>
-                        </tr>
-                    </thead>
-                    <tbody id="equipmentTable" class="divide-y editorial-border text-sm">
-                        <!-- رندر پویا از لایه داده -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- بخش چهارم: انتشارات علمی -->
-        <section id="publications" class="py-16 border-b editorial-border">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
-                <div>
-                    <span class="text-xs font-semibold text-accent dark:text-accent-light block mb-2">۰۳ / دستاوردهای پژوهشی</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">انتشارات و مقالات علمی</h2>
-                </div>
-                <div id="pubFilters" class="flex flex-wrap gap-2 text-xs">
-                    <!-- دکمه‌های فیلتر پویا -->
-                </div>
-            </div>
-
-            <div id="publicationsList" class="border-t editorial-border">
-                <!-- رندر پویا از لایه داده -->
-            </div>
-        </section>
-
-        <!-- بخش پنجم: اعضای آزمایشگاه -->
-        <section id="people" class="py-16 border-b editorial-border">
-            <div class="mb-12">
-                <span class="text-xs font-semibold text-accent dark:text-accent-light block mb-2">۰۴ / تیم پژوهشی</span>
-                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">سرپرست و پژوهشگران آزمایشگاه</h2>
-            </div>
-
-            <!-- کارت سرپرست آزمایشگاه -->
-            <div id="directorContainer" class="mb-12 p-6 sm:p-8 border editorial-border rounded bg-paper-card/60 dark:bg-paper-darkCard/60">
-                <!-- رندر پویا -->
-            </div>
-
-            <!-- لیست دانشجویان تحصیلات تکمیلی -->
-            <div>
-                <h3 class="text-sm font-bold text-ink-muted dark:text-ink-darkMuted mb-6">دانشجویان کارشناسی ارشد و پژوهشگران</h3>
-                <div id="membersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <!-- رندر پویا -->
-                </div>
-            </div>
-        </section>
-
-        <!-- بخش ششم: اطلاعات تماس و مکاتبه -->
-        <section id="contact" class="py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                <div class="lg:col-span-5 space-y-6">
-                    <div>
-                        <span class="text-xs font-semibold text-accent dark:text-accent-light block mb-2">۰۵ / ارتباط با ما</span>
-                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight mb-4">نشانی و راه‌های ارتباطی</h2>
-                        <p class="text-sm text-ink-muted dark:text-ink-darkMuted leading-relaxed">
-                            دانشجویان و پژوهشگران علاقه‌مند به همکاری در پروژه‌های تعریف‌شده می‌توانند در ساعات پاسخگویی به صورت حضوری مراجعه کرده یا از طریق فرم روبرو پیام خود را ارسال نمایند.
-                        </p>
-                    </div>
-
-                    <div class="space-y-4 pt-2 text-sm border-t editorial-border">
-                        <div>
-                            <span class="block text-xs text-ink-muted dark:text-ink-darkMuted mb-1">نشانی پستی:</span>
-                            <p class="font-medium leading-relaxed">
-                                تهران، میدان سپاه، ابتدای خیابان پادگان ولیعصر(عج)، پلاک ۳، دانشگاه جامع انقلاب اسلامی، دانشکده شبکه‌های کامپیوتری، ساختمان جنوبی، طبقه هفتم، آزمایشگاه شبکه‌های کامپیوتری
+                <!-- بنر تصویری دانشگاه و معرفی اصلی -->
+                <section id="overview" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg overflow-hidden shadow-xs">
+                    <div class="relative h-52 sm:h-64 bg-brand-navy overflow-hidden">
+                        <img src="https://placehold.co/1200x500/1B365D/E2E8F0?text=CUIR+University+%26+Cyber+Social+Lab"
+                             alt="ساختمان دانشگاه جامع انقلاب اسلامی"
+                             class="w-full h-full object-cover opacity-85"
+                             onerror="this.src='https://placehold.co/1200x500/1B365D/E2E8F0?text=University+Campus'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent flex flex-col justify-end p-5 sm:p-6 text-white">
+                            <span class="text-[11px] font-medium bg-teal-600/90 px-2.5 py-0.5 rounded w-fit mb-2">دانشکده شبکه‌های کامپیوتری</span>
+                            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug">
+                                آزمایشگاه امنیت سایبری و مطالعات جامعه‌شناسی
+                            </h1>
+                            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl">
+                                پیوند میان مهندسی امنیت شبکه، مجازی‌سازی زیرساخت و تحلیل پیامدهای اجتماعی و رفتاری فضاهای سایبری
                             </p>
                         </div>
+                    </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                            <div>
-                                <span class="block text-xs text-ink-muted dark:text-ink-darkMuted mb-1">تلفن دانشگاه و داخلی:</span>
-                                <p class="font-medium flex flex-wrap items-center gap-1.5">
-                                    <span class="font-mono" dir="ltr">021-91080984</span>
-                                    <span class="text-xs text-ink-muted dark:text-ink-darkMuted">(داخلی <span class="font-mono text-ink-light dark:text-ink-dark">20777</span>)</span>
-                                </p>
+                    <div class="p-5 sm:p-6 space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                        <p>
+                            این آزمایشگاه با رویکردی میان‌رشته‌ای، پژوهش‌های تخصصی در دو حوزه مکمل <strong>امنیت شبکه‌های کامپیوتری و زیرساخت</strong> و <strong>مطالعات جامعه‌شناسی و رفتاری فضای سایبر</strong> را دنبال می‌کند. هدف اصلی، تولید دانش کاربردی برای حفاظت از زیرساخت‌های حیاتی در کنار درک عمیق الگوهای تعامل انسانی، امنیت شناختی و حکمرانی دیجیتال است.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="p-3 rounded bg-slate-50 dark:bg-slate-800/50 border panel-border">
+                                <span class="text-xs font-bold text-brand-navy dark:text-brand-accent block mb-1">امنیت زیرساخت و شبکه</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">تشخیص نفوذ، تحلیل پروتکل‌ها و مقاوم‌سازی سامانه‌ها</span>
                             </div>
-                            <div>
-                                <span class="block text-xs text-ink-muted dark:text-ink-darkMuted mb-1">ساعات پاسخگویی:</span>
-                                <p class="font-medium">چهارشنبه‌ها از ساعت ۸:۰۰ تا ۱۶:۰۰</p>
+                            <div class="p-3 rounded bg-slate-50 dark:bg-slate-800/50 border panel-border">
+                                <span class="text-xs font-bold text-brand-navy dark:text-brand-accent block mb-1">مطالعات جامعه‌شناسی سایبر</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">تحلیل شبکه‌های اجتماعی، رفتار کاربران و حکمرانی</span>
                             </div>
-                        </div>
-
-                        <div class="pt-2">
-                            <span class="block text-xs text-ink-muted dark:text-ink-darkMuted mb-1">پست الکترونیکی سرپرست آزمایشگاه:</span>
-                            <a href="mailto:a_bozorgmehr@cuir.ac.ir" class="font-mono text-accent dark:text-accent-light hover:underline">
-                                a_bozorgmehr@cuir.ac.ir
-                            </a>
+                            <div class="p-3 rounded bg-slate-50 dark:bg-slate-800/50 border panel-border">
+                                <span class="text-xs font-bold text-brand-navy dark:text-brand-accent block mb-1">مجازی‌سازی و SDN</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">بسترهای شبیه‌سازی سناریوهای امنیتی و شبکه‌های نوین</span>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <!-- فرم ارسال پیام -->
-                <div class="lg:col-span-7">
-                    <form id="contactForm" class="p-6 sm:p-8 border editorial-border rounded bg-paper-card/40 dark:bg-paper-darkCard/40 space-y-5">
-                        <div class="flex items-center justify-between border-b editorial-border pb-4">
-                            <h3 class="font-bold text-base">ارسال پیام به آزمایشگاه</h3>
-                            <span class="text-xs text-ink-muted dark:text-ink-darkMuted">هدایت مستقیم به ایمیل هماهنگ‌کننده</span>
+                <!-- بخش خدمات و قراردادها -->
+                <section id="services" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                    <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">خدمات تخصصی و قراردادهای پژوهشی</h2>
+                        <span class="text-[11px] font-mono text-slate-500">SERVICES &amp; CONTRACTS</span>
+                    </div>
+                    <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- رندر پویا -->
+                    </div>
+                </section>
+
+                <!-- بخش تجهیزات به همراه تصویر -->
+                <section id="equipment" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                    <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">تجهیزات و زیرساخت‌های آزمایشگاهی</h2>
+                        <span class="text-[11px] font-mono text-slate-500">INFRASTRUCTURE</span>
+                    </div>
+                    <div id="equipmentGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- رندر پویا با عکس تجهیزات -->
+                    </div>
+                </section>
+
+                <!-- بخش ارائه‌ها و سمینارها -->
+                <section id="presentations" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                    <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">ارائه‌ها و سمینارهای علمی</h2>
+                        <span class="text-[11px] font-mono text-slate-500">PRESENTATIONS</span>
+                    </div>
+                    <div id="presentationsList" class="divide-y panel-border text-sm">
+                        <!-- رندر پویا -->
+                    </div>
+                </section>
+
+                <!-- بخش کارگاه‌های آموزشی -->
+                <section id="workshops" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                    <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">کارگاه‌های آموزشی</h2>
+                        <span class="text-[11px] font-mono text-slate-500">WORKSHOPS</span>
+                    </div>
+                    <div id="workshopsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- رندر پویا -->
+                    </div>
+                </section>
+
+                <!-- بخش اعضای آزمایشگاه با تب‌بندی ۴ گانه -->
+                <section id="people" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b panel-border pb-3 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">اعضای آزمایشگاه</h2>
+                        <div class="flex flex-wrap gap-1.5 text-xs" id="peopleTabs">
+                            <button data-group="resident" class="people-tab px-2.5 py-1 rounded bg-brand-navy text-white transition-colors">اساتید مقیم</button>
+                            <button data-group="visiting" class="people-tab px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">اساتید مدعو</button>
+                            <button data-group="students" class="people-tab px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">دانشجویان</button>
+                            <button data-group="alumni" class="people-tab px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">فارغ‌التحصیلان</button>
                         </div>
+                    </div>
+                    <div id="peopleContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- رندر پویا بر اساس تب -->
+                    </div>
+                </section>
 
+                <!-- بخش انتشارات -->
+                <section id="publications" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                    <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">انتشارات و مقالات علمی</h2>
+                        <span class="text-[11px] font-mono text-slate-500">PUBLICATIONS</span>
+                    </div>
+                    <div id="publicationsList" class="text-sm text-center py-8 bg-slate-50 dark:bg-slate-800/40 rounded border border-dashed panel-border">
+                        <p class="font-semibold text-slate-700 dark:text-slate-300 mb-1">در حال حاضر مقاله‌ای در سامانه ثبت نشده است</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">پژوهش‌های اعضای آزمایشگاه در حال انجام است و پس از داوری در این بخش نمایه خواهد شد.</p>
+                    </div>
+                </section>
+
+                <!-- بخش تماس و فرم ارسال پیام -->
+                <section id="contact" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                    <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
+                        <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">ارتباط با آزمایشگاه</h2>
+                        <span class="text-[11px] font-mono text-slate-500">CONTACT</span>
+                    </div>
+                    <form id="contactForm" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label for="senderName" class="block text-xs font-medium mb-1.5">نام و نام خانوادگی</label>
+                                <label for="senderName" class="block text-xs font-medium mb-1">نام و نام خانوادگی</label>
                                 <input type="text" id="senderName" required placeholder="مثال: علی رضایی"
-                                    class="w-full px-3.5 py-2.5 text-sm rounded border editorial-border bg-paper-light dark:bg-paper-dark focus:outline-none focus:border-accent dark:focus:border-accent-light">
+                                    class="w-full px-3 py-2 text-sm rounded border panel-border bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-brand-navy dark:focus:border-brand-accent">
                             </div>
                             <div>
-                                <label for="senderEmail" class="block text-xs font-medium mb-1.5">ایمیل پاسخگو</label>
+                                <label for="senderEmail" class="block text-xs font-medium mb-1">ایمیل پاسخگو</label>
                                 <input type="email" id="senderEmail" required placeholder="name@example.com" dir="ltr"
-                                    class="w-full px-3.5 py-2.5 text-sm rounded border editorial-border bg-paper-light dark:bg-paper-dark focus:outline-none focus:border-accent dark:focus:border-accent-light text-left">
+                                    class="w-full px-3 py-2 text-sm rounded border panel-border bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-brand-navy dark:focus:border-brand-accent text-left">
                             </div>
                         </div>
-
                         <div>
-                            <label for="messageSubject" class="block text-xs font-medium mb-1.5">موضوع مکاتبه</label>
-                            <select id="messageSubject" class="w-full px-3.5 py-2.5 text-sm rounded border editorial-border bg-paper-light dark:bg-paper-dark focus:outline-none focus:border-accent dark:focus:border-accent-light">
-                                <option value="درخواست همکاری پژوهشی">درخواست همکاری پژوهشی و پایان‌نامه</option>
-                                <option value="دسترسی به سرورهای آزمایشگاه">درخواست دسترسی به سرورها و بستر شبیه‌سازی</option>
-                                <option value="هماهنگی جلسه حضوری">هماهنگی جلسه حضوری (روزهای چهارشنبه)</option>
+                            <label for="messageSubject" class="block text-xs font-medium mb-1">موضوع مکاتبه</label>
+                            <select id="messageSubject" class="w-full px-3 py-2 text-sm rounded border panel-border bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-brand-navy dark:focus:border-brand-accent">
+                                <option value="درخواست همکاری و قرارداد">درخواست همکاری پژوهشی و قرارداد</option>
+                                <option value="ثبت‌نام در کارگاه‌های آموزشی">ثبت‌نام در کارگاه‌های آموزشی</option>
+                                <option value="دسترسی به تجهیزات و سرورها">درخواست دسترسی به سرورها و تجهیزات</option>
                                 <option value="سایر موارد">سایر موارد</option>
                             </select>
                         </div>
-
                         <div>
-                            <label for="messageBody" class="block text-xs font-medium mb-1.5">شرح پیام</label>
-                            <textarea id="messageBody" rows="4" required placeholder="متن پیام یا درخواست خود را بنویسید..."
-                                class="w-full px-3.5 py-2.5 text-sm rounded border editorial-border bg-paper-light dark:bg-paper-dark focus:outline-none focus:border-accent dark:focus:border-accent-light"></textarea>
+                            <label for="messageBody" class="block text-xs font-medium mb-1">شرح پیام</label>
+                            <textarea id="messageBody" rows="3" required placeholder="متن پیام یا درخواست خود را بنویسید..."
+                                class="w-full px-3 py-2 text-sm rounded border panel-border bg-slate-50 dark:bg-slate-900 focus:outline-none focus:border-brand-navy dark:focus:border-brand-accent"></textarea>
                         </div>
-
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                            <button type="submit" id="submitBtn" class="px-6 py-2.5 bg-accent hover:bg-accent-hover text-white text-sm font-medium rounded transition-colors disabled:opacity-60">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <button type="submit" id="submitBtn" class="px-5 py-2 bg-brand-navy hover:bg-brand-steel text-white text-sm font-medium rounded transition-colors disabled:opacity-60">
                                 ثبت و ارسال پیام
                             </button>
-                            <span id="formStatus" class="hidden text-xs font-medium text-emerald-700 dark:text-emerald-400"></span>
+                            <span id="formStatus" class="hidden text-xs font-medium"></span>
                         </div>
                     </form>
+                </section>
+
+            </main>
+
+            <!-- سایدبار چپ: اطلاعیه‌ها، ساعات پاسخگویی و اطلاعات تماس -->
+            <aside class="lg:col-span-3 lg:sticky lg:top-20 space-y-4">
+                <!-- بولتین اخبار و اطلاعیه‌ها -->
+                <div class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg overflow-hidden shadow-xs">
+                    <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800/60 border-b panel-border text-xs font-bold text-brand-navy dark:text-brand-accent flex items-center justify-between">
+                        <span>بولتین و تازه‌ها</span>
+                        <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                    </div>
+                    <div id="newsContainer" class="p-4 space-y-4 divide-y panel-border text-xs">
+                        <!-- رندر پویا -->
+                    </div>
                 </div>
-            </div>
-        </section>
 
-    </main>
-
-    <!-- فوتر -->
-    <footer class="border-t editorial-border py-8 mt-8 text-xs text-ink-muted dark:text-ink-darkMuted">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p>© آزمایشگاه شبکه‌های کامپیوتری — دانشگاه جامع انقلاب اسلامی (دانشکده شبکه‌های کامپیوتری)</p>
-            <p class="font-mono">NETWORK LAB // TEHRAN, IRAN</p>
-        </div>
-    </footer>
-
-    <!-- مودال نمایش جزئیات و استناد (در صورت اضافه شدن مقالات) -->
-    <div id="pubModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
-        <div class="bg-paper-light dark:bg-paper-dark border editorial-border rounded max-w-xl w-full p-6 sm:p-8 shadow-xl space-y-5">
-            <div class="flex items-start justify-between gap-4">
-                <h3 id="modalTitle" class="font-bold text-lg leading-snug"></h3>
-                <button id="closeModal" class="p-1 text-ink-muted hover:text-accent">✕</button>
-            </div>
-            <p id="modalAuthors" class="text-xs text-ink-muted dark:text-ink-darkMuted"></p>
-            <div class="text-sm leading-relaxed border-t border-b editorial-border py-4">
-                <span class="block text-xs font-semibold mb-1.5 text-accent dark:text-accent-light">چکیده:</span>
-                <p id="modalAbstract"></p>
-            </div>
-            <div>
-                <div class="flex items-center justify-between mb-1.5">
-                    <span class="text-xs font-mono text-ink-muted">BibTeX Citation</span>
-                    <button id="copyBibBtn" class="text-xs text-accent dark:text-accent-light hover:underline">کپی استناد</button>
+                <!-- اطلاعات تماس فشرده -->
+                <div class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-4 space-y-3 text-xs shadow-xs">
+                    <div class="font-bold text-brand-navy dark:text-brand-accent border-b panel-border pb-2">اطلاعات دسترسی</div>
+                    <div>
+                        <span class="text-slate-500 dark:text-slate-400 block mb-0.5">نشانی:</span>
+                        <p class="leading-relaxed">تهران، میدان سپاه، ابتدای خیابان پادگان ولیعصر(عج)، پلاک ۳، دانشگاه جامع انقلاب اسلامی، ساختمان جنوبی، طبقه هفتم</p>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 dark:text-slate-400 block mb-0.5">تلفن دانشگاه و داخلی:</span>
+                        <p class="font-medium flex items-center gap-1.5">
+                            <span class="font-mono" dir="ltr">021-91080984</span>
+                            <span class="text-slate-500">(داخلی <span class="font-mono text-slate-800 dark:text-slate-200">20777</span>)</span>
+                        </p>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 dark:text-slate-400 block mb-0.5">ساعات پاسخگویی:</span>
+                        <p class="font-medium">چهارشنبه‌ها، ۸:۰۰ تا ۱۶:۰۰</p>
+                    </div>
+                    <div>
+                        <span class="text-slate-500 dark:text-slate-400 block mb-0.5">پست الکترونیکی سرپرست:</span>
+                        <a href="mailto:a_bozorgmehr@cuir.ac.ir" class="font-mono text-brand-steel dark:text-brand-accent hover:underline">a_bozorgmehr@cuir.ac.ir</a>
+                    </div>
                 </div>
-                <pre id="modalBibtex" dir="ltr" class="p-3 rounded bg-paper-card dark:bg-paper-darkCard font-mono text-xs overflow-x-auto text-left"></pre>
-            </div>
+            </aside>
+
         </div>
     </div>
 
+    <footer class="border-t panel-border bg-surface-panel dark:bg-surface-darkPanel py-5 mt-8 text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-[1440px] mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>© آزمایشگاه امنیت سایبری و مطالعات جامعه‌شناسی — دانشگاه جامع انقلاب اسلامی</p>
+            <p class="font-mono">CYBER &amp; SOCIAL STUDIES LAB // TEHRAN</p>
+        </div>
+    </footer>
+
     <script>
         /* =====================================================================
-           1. لایه داده‌های آزمایشگاه (DATA LAYER)
-           تمام اطلاعات واقعی آزمایشگاه در این بخش متمرکز شده است.
+           لایه داده‌های آزمایشگاه (DATA LAYER)
         ===================================================================== */
         const LAB_DATA = {
             news: [
                 {
                     date: 'پاییز ۱۴۰۴',
-                    title: 'استقرار هسته پژوهشی دانشجویان تحصیلات تکمیلی',
-                    summary: 'آغاز فعالیت تیم پژوهشی کارشناسی ارشد با تمرکز اولیه بر امنیت شبکه‌های کامپیوتری و مجازی‌سازی در طبقه هفتم ساختمان جنوبی.'
+                    title: 'استقرار تیم پژوهشی کارشناسی ارشد',
+                    summary: 'آغاز فعالیت پژوهشگران در حوزه‌های امنیت سایبری، مجازی‌سازی و مطالعات اجتماعی فضای سایبر.'
                 },
                 {
-                    date: 'برنامه توسعه',
-                    title: 'توسعه زیرساخت‌های سخت‌افزاری و آزمایشگاهی',
-                    summary: 'بهره‌برداری از سرورهای محاسباتی موجود و برنامه‌ریزی جهت تجهیز رک‌های شبکه و آزمایشگاه امنیت.'
+                    date: 'اطلاعیه',
+                    title: 'فراخوان همکاری در پروژه‌های میان‌رشته‌ای',
+                    summary: 'از دانشجویان علاقه‌مند به امنیت شبکه و تحلیل اجتماعی دعوت به همکاری می‌شود.'
                 }
             ],
-            researchAreas: [
+            services: [
                 {
-                    code: '01',
-                    title: 'امنیت شبکه‌های کامپیوتری',
-                    enTitle: 'Network & Infrastructure Security',
-                    description: 'تحلیل آسیب‌پذیری پروتکل‌های ارتباطی، سامانه‌های تشخیص و مقابله با نفوذ (IDS/IPS)، امنیت معماری‌های ابری و حفاظت از زیرساخت‌های حیاتی.'
+                    title: 'ارزیابی امنیت و مشاوره فنی',
+                    desc: 'بررسی آسیب‌پذیری زیرساخت‌های شبکه، تحلیل معماری امنیت و ارائه راهکارهای مقاوم‌سازی سازمانی.'
                 },
                 {
-                    code: '02',
-                    title: 'مجازی‌سازی و شبکه‌های نرم‌افزارمحور',
-                    enTitle: 'Virtualization & SDN/NFV',
-                    description: 'طراحی و پیاده‌سازی بسترهای مجازی‌سازی شبکه، جداسازی صفحه کنترل از داده (SDN) و بهینه‌سازی منابع در محیط‌های ماشین مجازی.'
+                    title: 'پژوهش‌های جامعه‌شناسی سایبر',
+                    desc: 'مطالعه رفتار کاربران، تحلیل شبکه‌های اجتماعی، امنیت شناختی و تدوین گزارش‌های سیاستی.'
                 },
                 {
-                    code: '03',
-                    title: 'شبکه‌های نسل جدید و سیستم‌های توزیع‌شده',
-                    enTitle: 'Next-Gen Networks & IoT',
-                    description: 'مطالعه و شبیه‌سازی معماری‌های اینترنت اشیا (IoT)، شبکه‌های 5G، رایانش لبه‌ای و ارزیابی کارایی پروتکل‌های مسیریابی نوین.'
+                    title: 'انجام قراردادهای پژوهشی و صنعتی',
+                    desc: 'تعریف و اجرای پروژه‌های کاربردی مشترک با نهادها، سازمان‌ها و مراکز تحقیقاتی.'
+                },
+                {
+                    title: 'شبیه‌سازی سناریوهای شبکه و مجازی‌سازی',
+                    desc: 'پیاده‌سازی بسترهای تست ایزوله (Testbed) جهت ارزیابی پروتکل‌ها و سامانه‌های دفاعی.'
                 }
             ],
             equipment: [
                 {
                     name: 'سرورهای محاسباتی و مجازی‌سازی',
-                    specs: 'تعدادی سرور اختصاصی مستقر در آزمایشگاه',
-                    usage: 'اجرای ماشین‌های مجازی، شبیه‌سازی سناریوهای امنیتی و میزبانی سرویس‌های پژوهشی',
-                    status: 'فعال و در دسترس'
+                    img: 'https://placehold.co/600x360/1B365D/E2E8F0?text=Server+Rack+%26+Virtualization',
+                    desc: 'میزبانی ماشین‌های مجازی و اجرای سناریوهای شبیه‌سازی امنیتی',
+                    status: 'فعال'
                 },
                 {
                     name: 'ایستگاه‌های کاری پژوهشگران',
-                    specs: 'سیستم‌های کامپیوتری رومیزی ویژه دانشجویان تحصیلات تکمیلی',
-                    usage: 'توسعه کد، تحلیل ترافیک شبکه و کار با ابزارهای شبیه‌ساز (GNS3 / EVE-NG)',
-                    status: 'فعال و در دسترس'
+                    img: 'https://placehold.co/600x360/2C5282/E2E8F0?text=Research+Workstations',
+                    desc: 'سیستم‌های تخصصی تحلیل ترافیک شبکه و ابزارهای پژوهش اجتماعی',
+                    status: 'فعال'
                 },
                 {
-                    name: 'تجهیزات سخت‌افزاری شبکه و امنیت',
-                    specs: 'سوئیچ‌ها، روترها و تجهیزات تخصصی شبکه',
-                    usage: 'پیاده‌سازی توپولوژی‌های فیزیکی و تست‌های عملیاتی امنیت شبکه',
-                    status: 'در برنامه تأمین و تجهیز'
+                    name: 'تجهیزات سخت‌افزاری شبکه',
+                    img: 'https://placehold.co/600x360/0F766E/E2E8F0?text=Network+Switches+%26+Routers',
+                    desc: 'سوئیچ‌ها، روترها و سخت‌افزارهای امنیتی در برنامه توسعه',
+                    status: 'در حال تجهیز'
                 }
             ],
-            director: {
-                name: 'دکتر علی بزرگمهر',
-                role: 'سرپرست آزمایشگاه شبکه‌های کامپیوتری',
-                affiliation: 'دانشکده شبکه‌های کامپیوتری — دانشگاه جامع انقلاب اسلامی',
-                email: 'a_bozorgmehr@cuir.ac.ir',
-                officeHours: 'چهارشنبه‌ها ۸:۰۰ تا ۱۶:۰۰'
-            },
-            members: [
+            presentations: [
                 {
-                    name: 'سید محمدحسن طباطبایی',
-                    degree: 'دانشجوی کارشناسی ارشد',
-                    focus: 'امنیت شبکه‌های کامپیوتری'
+                    date: 'برنامه آینده',
+                    title: 'کاربرد نظریه بازی‌ها در تخصیص منابع امنیتی',
+                    speaker: 'ارائه‌دهنده: تیم پژوهشی آزمایشگاه'
                 },
                 {
-                    name: 'متین تاتار',
-                    degree: 'دانشجوی کارشناسی ارشد',
-                    focus: 'امنیت شبکه‌های کامپیوتری'
-                },
-                {
-                    name: 'عرفانه بیات',
-                    degree: 'دانشجوی کارشناسی ارشد',
-                    focus: 'امنیت شبکه‌های کامپیوتری'
-                },
-                {
-                    name: 'سارا سادات فلاح حسینی',
-                    degree: 'دانشجوی کارشناسی ارشد',
-                    focus: 'امنیت شبکه‌های کامپیوتری'
-                },
-                {
-                    name: 'محدثه سیاحی',
-                    degree: 'دانشجوی کارشناسی ارشد',
-                    focus: 'مجازی‌سازی و شبکه‌های نرم‌افزارمحور'
-                },
-                {
-                    name: 'سیده فاطمه موسوی',
-                    degree: 'دانشجوی کارشناسی ارشد',
-                    focus: 'امنیت شبکه‌های کامپیوتری'
+                    date: 'برنامه آینده',
+                    title: 'مقدمه‌ای بر تحلیل شبکه‌های اجتماعی و امنیت شناختی',
+                    speaker: 'ارائه‌دهنده: بخش مطالعات جامعه‌شناسی سایبر'
                 }
             ],
-            // فهرست مقالات در حال حاضر خالی است تا با انتشار اولین مقالات تکمیل شود
-            publications: []
+            workshops: [
+                {
+                    code: 'کارگاه ۱۳',
+                    title: 'راه‌اندازی و پیکربندی سرویس‌ها (گیت، جیرا، داکر و ...)',
+                    subtitle: 'Service Setup (Git, Jira, Docker, ...)',
+                    instructors: 'دکتر علی بزرگمهر (دکتری مهندسی کامپیوتر) و مهندس سید محمدحسن طباطبایی',
+                    date: 'چهارشنبه ۲۵ آذرماه ۱۴۰۵',
+                    time: 'ساعت ۱۶ الی ۱۸',
+                    mode: 'آنلاین',
+                    status: 'برگزار شده'
+                },
+                {
+                    code: 'کارگاه ۹',
+                    title: 'مدل‌سازی پدیده مارپیچ سکوت و پویایی اجماع در شبکه‌های اجتماعی پیچیده با رویکرد نظریه بازی‌های تکاملی',
+                    subtitle: '',
+                    instructors: 'دکتر علی بزرگمهر (دکتری مهندسی کامپیوتر) و مهندس مسعودی',
+                    date: 'سه‌شنبه ۲۴ آذرماه ۱۴۰۵',
+                    time: 'ساعت ۱۶ الی ۱۸',
+                    mode: 'آنلاین',
+                    status: 'برگزار شده'
+                }
+            ],
+            people: {
+                resident: [
+                    {
+                        name: 'دکتر علی بزرگمهر',
+                        role: 'سرپرست آزمایشگاه — استاد مقیم',
+                        focus: 'امنیت سایبری و شبکه‌های کامپیوتری',
+                        email: 'a_bozorgmehr@cuir.ac.ir'
+                    }
+                ],
+                visiting: [
+                    {
+                        name: 'در حال تکمیل فهرست',
+                        role: 'اساتید مدعو و همکاران پژوهشی',
+                        focus: 'امنیت شبکه و مطالعات جامعه‌شناسی سایبر'
+                    }
+                ],
+                students: [
+                    { name: 'سید محمدحسن طباطبایی', role: 'دانشجوی کارشناسی ارشد', focus: 'امنیت شبکه‌های کامپیوتری' },
+                    { name: 'متین تاتار', role: 'دانشجوی کارشناسی ارشد', focus: 'امنیت شبکه‌های کامپیوتری' },
+                    { name: 'عرفانه بیات', role: 'دانشجوی کارشناسی ارشد', focus: 'امنیت شبکه‌های کامپیوتری' },
+                    { name: 'سارا سادات فلاح حسینی', role: 'دانشجوی کارشناسی ارشد', focus: 'امنیت شبکه‌های کامپیوتری' },
+                    { name: 'محدثه سیاحی', role: 'دانشجوی کارشناسی ارشد', focus: 'مجازی‌سازی و شبکه‌های نرم‌افزارمحور' },
+                    { name: 'سیده فاطمه موسوی', role: 'دانشجوی کارشناسی ارشد', focus: 'امنیت شبکه‌های کامپیوتری' }
+                ],
+                alumni: [
+                    {
+                        name: 'در حال ثبت اطلاعات',
+                        role: 'فارغ‌التحصیلان آزمایشگاه',
+                        focus: 'فهرست دانش‌آموختگان متعاقباً به‌روزرسانی می‌شود.'
+                    }
+                ]
+            }
         };
 
         /* =====================================================================
-           2. موتور رندرینگ رابط کاربری (UI RENDERER)
+           رندرینگ بخش‌ها
         ===================================================================== */
-        function renderNews() {
-            const container = document.getElementById('newsContainer');
-            container.innerHTML = LAB_DATA.news.map((item, index) => `
-                <article class="${index > 0 ? 'pt-4' : ''}">
-                    <span class="text-[11px] font-medium text-accent dark:text-accent-light block mb-1">${item.date}</span>
-                    <h3 class="text-sm font-bold mb-1.5 leading-snug">${item.title}</h3>
-                    <p class="text-xs text-ink-muted dark:text-ink-darkMuted leading-relaxed">${item.summary}</p>
+        function renderAll() {
+            document.getElementById('newsContainer').innerHTML = LAB_DATA.news.map((n, i) => `
+                <article class="${i > 0 ? 'pt-3' : ''}">
+                    <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 block mb-0.5">${n.date}</span>
+                    <h4 class="font-bold text-slate-800 dark:text-slate-200 mb-1">${n.title}</h4>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">${n.summary}</p>
                 </article>
             `).join('');
-        }
 
-        function renderResearch() {
-            const grid = document.getElementById('researchGrid');
-            grid.innerHTML = LAB_DATA.researchAreas.map(area => `
-                <div class="p-6 border editorial-border rounded bg-paper-card/30 dark:bg-paper-darkCard/30 flex flex-col justify-between">
-                    <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <span class="font-mono text-xs text-accent dark:text-accent-light font-semibold">${area.code}</span>
-                            <span class="font-mono text-[11px] text-ink-muted dark:text-ink-darkMuted">${area.enTitle}</span>
+            document.getElementById('servicesGrid').innerHTML = LAB_DATA.services.map(s => `
+                <div class="p-4 rounded border panel-border bg-slate-50 dark:bg-slate-800/40">
+                    <h3 class="font-bold text-sm text-brand-navy dark:text-brand-accent mb-1.5">${s.title}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${s.desc}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('equipmentGrid').innerHTML = LAB_DATA.equipment.map(eq => `
+                <div class="border panel-border rounded overflow-hidden bg-slate-50 dark:bg-slate-800/40 flex flex-col">
+                    <img src="${eq.img}" alt="${eq.name}" class="w-full h-28 object-cover" onerror="this.src='https://placehold.co/600x360/1B365D/E2E8F0?text=Equipment'">
+                    <div class="p-3 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-xs mb-1">${eq.name}</h3>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${eq.desc}</p>
                         </div>
-                        <h3 class="text-lg font-bold mb-3">${area.title}</h3>
-                        <p class="text-sm text-ink-muted dark:text-ink-darkMuted leading-relaxed">${area.description}</p>
+                        <span class="mt-2 inline-block w-fit px-2 py-0.5 text-[10px] rounded font-medium ${eq.status === 'فعال' ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'}">${eq.status}</span>
                     </div>
                 </div>
             `).join('');
-        }
 
-        function renderEquipment() {
-            const tbody = document.getElementById('equipmentTable');
-            tbody.innerHTML = LAB_DATA.equipment.map(eq => {
-                const isAvailable = eq.status.includes('فعال');
-                const badgeClass = isAvailable
-                    ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
-                    : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20';
-                return `
-                    <tr class="row-hover">
-                        <td class="py-4 px-5 font-semibold">${eq.name}</td>
-                        <td class="py-4 px-5 text-ink-muted dark:text-ink-darkMuted">${eq.specs}</td>
-                        <td class="py-4 px-5 text-ink-muted dark:text-ink-darkMuted">${eq.usage}</td>
-                        <td class="py-4 px-5">
-                            <span class="inline-block px-2.5 py-1 text-xs font-medium rounded border ${badgeClass}">
-                                ${eq.status}
-                            </span>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderPublications(filterYear = 'all') {
-            const list = document.getElementById('publicationsList');
-            const filtersContainer = document.getElementById('pubFilters');
-
-            if (!LAB_DATA.publications || LAB_DATA.publications.length === 0) {
-                filtersContainer.innerHTML = '';
-                list.innerHTML = `
-                    <div class="py-12 px-6 text-center border-b editorial-border bg-paper-card/30 dark:bg-paper-darkCard/30">
-                        <p class="text-sm font-semibold mb-1.5">در حال حاضر مقاله‌ای در سامانه ثبت نشده است</p>
-                        <p class="text-xs text-ink-muted dark:text-ink-darkMuted max-w-md mx-auto leading-relaxed">
-                            پژوهش‌های اعضای آزمایشگاه در حوزه‌های امنیت شبکه و مجازی‌سازی در حال انجام است و دستاوردهای علمی پس از داوری و انتشار در این بخش نمایه خواهند شد.
-                        </p>
-                    </div>
-                `;
-                return;
-            }
-
-            const years = ['all', ...new Set(LAB_DATA.publications.map(p => p.year))];
-            filtersContainer.innerHTML = years.map(y => `
-                <button onclick="renderPublications('${y}')" class="px-3 py-1 rounded border editorial-border transition-colors ${filterYear === y ? 'bg-accent text-white border-accent' : 'hover:border-accent'}">
-                    ${y === 'all' ? 'همه سال‌ها' : y}
-                </button>
-            `).join('');
-
-            const filtered = filterYear === 'all'
-                ? LAB_DATA.publications
-                : LAB_DATA.publications.filter(p => String(p.year) === String(filterYear));
-
-            list.innerHTML = filtered.map((pub, idx) => `
-                <div class="py-5 px-3 border-b editorial-border row-hover flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="space-y-1">
-                        <div class="flex items-center gap-2 text-xs text-accent dark:text-accent-light font-mono">
-                            <span>[${pub.year}]</span>
-                            <span>${pub.venue}</span>
-                        </div>
-                        <h3 class="font-bold text-base">${pub.title}</h3>
-                        <p class="text-xs text-ink-muted dark:text-ink-darkMuted">${pub.authors}</p>
-                    </div>
-                    <button onclick="openPubModal(${idx})" class="self-start sm:self-center shrink-0 px-3 py-1.5 text-xs border editorial-border rounded hover:border-accent dark:hover:border-accent-light transition-colors">
-                        چکیده و BibTeX
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function renderPeople() {
-            const dir = LAB_DATA.director;
-            document.getElementById('directorContainer').innerHTML = `
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            document.getElementById('presentationsList').innerHTML = LAB_DATA.presentations.map(p => `
+                <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <span class="text-xs font-semibold text-accent dark:text-accent-light block mb-1">${dir.role}</span>
-                        <h3 class="text-xl sm:text-2xl font-bold mb-1.5">${dir.name}</h3>
-                        <p class="text-sm text-ink-muted dark:text-ink-darkMuted">${dir.affiliation}</p>
+                        <h3 class="font-semibold text-sm">${p.title}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${p.speaker}</p>
                     </div>
-                    <div class="flex flex-col sm:items-end gap-1.5 text-xs">
-                        <a href="mailto:${dir.email}" class="font-mono text-sm text-accent dark:text-accent-light hover:underline">${dir.email}</a>
-                        <span class="text-ink-muted dark:text-ink-darkMuted">ساعات حضور و پاسخگویی: ${dir.officeHours}</span>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 w-fit">${p.date}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('workshopsGrid').innerHTML = LAB_DATA.workshops.map(w => `
+                <div class="p-4 rounded border panel-border bg-slate-50 dark:bg-slate-800/40 flex flex-col justify-between gap-3">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-bold text-brand-navy dark:text-brand-accent">${w.code}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 font-medium">${w.status}</span>
+                        </div>
+                        <h3 class="font-bold text-sm leading-snug">${w.title}</h3>
+                        ${w.subtitle ? `<p class="font-mono text-[11px] text-slate-500 dark:text-slate-400" dir="ltr">${w.subtitle}</p>` : ''}
+                        <div class="pt-2 space-y-1 text-xs text-slate-600 dark:text-slate-400 border-t panel-border">
+                            <p><strong class="text-slate-700 dark:text-slate-300">مدرسین:</strong> ${w.instructors}</p>
+                            <p><strong class="text-slate-700 dark:text-slate-300">زمان:</strong> ${w.date} | ${w.time}</p>
+                            <p><strong class="text-slate-700 dark:text-slate-300">شیوه برگزاری:</strong> ${w.mode}</p>
+                        </div>
                     </div>
                 </div>
-            `;
+            `).join('');
 
-            document.getElementById('membersGrid').innerHTML = LAB_DATA.members.map(member => `
-                <div class="p-5 border editorial-border rounded bg-paper-card/30 dark:bg-paper-darkCard/30 row-hover">
-                    <div class="flex items-center justify-between mb-2">
-                        <h4 class="font-bold text-base">${member.name}</h4>
-                    </div>
-                    <p class="text-xs text-accent dark:text-accent-light font-medium mb-2">${member.degree}</p>
-                    <p class="text-xs text-ink-muted dark:text-ink-darkMuted leading-relaxed">
-                        زمینه پژوهشی: ${member.focus}
-                    </p>
+            renderPeople('resident');
+        }
+
+        function renderPeople(group) {
+            const list = LAB_DATA.people[group] || [];
+            document.getElementById('peopleContainer').innerHTML = list.map(person => `
+                <div class="p-4 rounded border panel-border bg-slate-50 dark:bg-slate-800/40">
+                    <h4 class="font-bold text-sm text-brand-navy dark:text-slate-100">${person.name}</h4>
+                    <p class="text-xs text-teal-700 dark:text-teal-400 font-medium mt-0.5">${person.role}</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">${person.focus}</p>
+                    ${person.email ? `<a href="mailto:${person.email}" class="inline-block mt-2 font-mono text-[11px] text-brand-steel dark:text-brand-accent hover:underline">${person.email}</a>` : ''}
                 </div>
             `).join('');
         }
 
         /* =====================================================================
-           3. مدیریت تعاملات، مودال و فرم ارسال ایمیل (INTERACTIONS)
+           تعاملات و فرم ارسال ایمیل
         ===================================================================== */
-        function openPubModal(index) {
-            const pub = LAB_DATA.publications[index];
-            if (!pub) return;
-            document.getElementById('modalTitle').textContent = pub.title;
-            document.getElementById('modalAuthors').textContent = `${pub.authors} — ${pub.venue} (${pub.year})`;
-            document.getElementById('modalAbstract').textContent = pub.abstract;
-            document.getElementById('modalBibtex').textContent = pub.bibtex;
-            const modal = document.getElementById('pubModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAll();
 
-        function initInteractions() {
-            // مدیریت تم تاریک و روشن
+            // تب‌بندی اعضای آزمایشگاه
+            const tabs = document.querySelectorAll('.people-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-brand-navy', 'text-white');
+                        t.classList.add('bg-slate-100', 'dark:bg-slate-800');
+                    });
+                    tab.classList.remove('bg-slate-100', 'dark:bg-slate-800');
+                    tab.classList.add('bg-brand-navy', 'text-white');
+                    renderPeople(tab.dataset.group);
+                });
+            });
+
+            // تغییر تم شب و روز
+            const html = document.documentElement;
             const themeToggle = document.getElementById('themeToggle');
             const sunIcon = document.getElementById('sunIcon');
             const moonIcon = document.getElementById('moonIcon');
-            const html = document.documentElement;
 
-            function updateThemeIcons() {
+            function updateIcons() {
                 const isDark = html.classList.contains('dark');
                 sunIcon.classList.toggle('hidden', !isDark);
                 moonIcon.classList.toggle('hidden', isDark);
             }
-
-            if (localStorage.getItem('theme') === 'dark') {
-                html.classList.add('dark');
-            }
-            updateThemeIcons();
-
+            if (localStorage.getItem('theme') === 'dark') html.classList.add('dark');
+            updateIcons();
             themeToggle.addEventListener('click', () => {
                 html.classList.toggle('dark');
                 localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
-                updateThemeIcons();
+                updateIcons();
             });
 
-            // مدیریت بستن مودال
-            const pubModal = document.getElementById('pubModal');
-            document.getElementById('closeModal').addEventListener('click', () => {
-                pubModal.classList.add('hidden');
-                pubModal.classList.remove('flex');
-            });
-
-            document.getElementById('copyBibBtn').addEventListener('click', () => {
-                const bibText = document.getElementById('modalBibtex').textContent;
-                const tempInput = document.createElement('textarea');
-                tempInput.value = bibText;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-                document.getElementById('copyBibBtn').textContent = 'کپی شد ✓';
-                setTimeout(() => document.getElementById('copyBibBtn').textContent = 'کپی استناد', 2000);
-            });
-
-            // مدیریت فرم ارسال پیام به ایمیل آزمایشگاه از طریق کد یکتای FormSubmit
+            // اتصال فرم به Google Apps Script اختصاصی شما
             const contactForm = document.getElementById('contactForm');
             contactForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const submitBtn = document.getElementById('submitBtn');
                 const status = document.getElementById('formStatus');
-                const name = document.getElementById('senderName').value.trim();
-                const email = document.getElementById('senderEmail').value.trim();
-                const subject = document.getElementById('messageSubject').value;
-                const body = document.getElementById('messageBody').value.trim();
-
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'در حال ارسال...';
                 status.classList.add('hidden');
 
                 try {
-                    // اتصال مستقیم و پرسرعت به سرویس Google Apps Script (بدون تحریم و فیلتر)
                     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwuIt6eqiHmE0zDNh_ZgMdyCLwsf4ROYm8ANCtKqQEJMAkDsQfh1c1rN0uSL26gXFuS/exec';
-                    
                     await fetch(GOOGLE_SCRIPT_URL, {
                         method: 'POST',
                         mode: 'no-cors',
-                        headers: {
-                            'Content-Type': 'text/plain;charset=utf-8'
-                        },
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({
-                            name: name,
-                            email: email,
-                            subject: subject,
-                            message: body
+                            name: document.getElementById('senderName').value.trim(),
+                            email: document.getElementById('senderEmail').value.trim(),
+                            subject: document.getElementById('messageSubject').value,
+                            message: document.getElementById('messageBody').value.trim()
                         })
                     });
-
-                    status.textContent = '✓ پیام شما با موفقیت ثبت و به ایمیل آزمایشگاه ارسال شد.';
-                    status.className = 'text-xs font-medium text-emerald-700 dark:text-emerald-400';
+                    status.textContent = '✓ پیام شما با موفقیت ثبت و ارسال شد.';
+                    status.className = 'text-xs font-medium text-teal-700 dark:text-teal-400';
                     status.classList.remove('hidden');
                     e.target.reset();
-                } catch (error) {
-                    status.textContent = '✕ خطا در ارتباط با سرور. لطفاً لینک اسکریپت را بررسی کنید.';
-                    status.className = 'text-xs font-medium text-red-600 dark:text-red-400';
+                } catch (err) {
+                    status.textContent = '✕ خطا در ارتباط با سرور.';
+                    status.className = 'text-xs font-medium text-amber-600';
                     status.classList.remove('hidden');
                 } finally {
                     submitBtn.disabled = false;
                     submitBtn.textContent = 'ثبت و ارسال پیام';
                 }
             });
-        }
-
-        // راه‌اندازی اولیه
-        window.addEventListener('DOMContentLoaded', () => {
-            renderNews();
-            renderResearch();
-            renderEquipment();
-            renderPublications();
-            renderPeople();
-            initInteractions();
         });
     </script>
 </body>
