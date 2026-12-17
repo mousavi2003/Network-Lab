@@ -67,23 +67,23 @@
 
     <!-- نوار بالایی پورتال -->
     <header class="sticky top-0 z-40 bg-brand-navy text-white shadow-md">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded bg-white/10 flex items-center justify-center border border-white/20">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2.5 sm:py-0 sm:h-14 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="w-8 h-8 shrink-0 rounded bg-white/10 flex items-center justify-center border border-white/20">
                     <svg class="w-5 h-5 text-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/>
                     </svg>
                 </div>
-                <div>
-                    <span class="font-bold text-sm sm:text-base tracking-tight block leading-none">آزمایشگاه امنیت سایبری و جامعه‌شناسی محاسباتی</span>
-                    <span class="font-mono text-[10px] text-slate-300 mt-0.5 block">CYBERSECURITY &amp; COMPUTATIONAL SOCIOLOGY LAB — CUIR</span>
+                <div class="min-w-0">
+                    <span class="font-bold text-xs sm:text-base tracking-tight block leading-snug truncate">آزمایشگاه امنیت سایبری و جامعه‌شناسی محاسباتی</span>
+                    <span class="hidden sm:block font-mono text-[10px] text-slate-300 mt-0.5 truncate">CYBERSECURITY &amp; COMPUTATIONAL SOCIOLOGY LAB — CUIR</span>
                 </div>
             </div>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
                 <span class="hidden md:inline-block text-xs text-slate-300 border-l border-white/20 pl-3">دانشگاه جامع انقلاب اسلامی</span>
-                <button id="themeToggle" aria-label="تغییر تم" class="p-1.5 rounded bg-white/10 hover:bg-white/20 transition-colors">
+                <button id="themeToggle" aria-label="تغییر تم" class="p-2 sm:p-1.5 rounded bg-white/10 hover:bg-white/20 transition-colors">
                     <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </button>
@@ -91,17 +91,21 @@
         </div>
     </header>
 
-    <!-- ساختار سه ستونی (نوار راست + محتوای اصلی جمع‌وجور + نوار چپ) -->
-    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-6">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- ساختار سه ستونی (در دسکتاپ: نوار راست + محتوای اصلی + نوار چپ | در موبایل: اول منو و محتوای اصلی، بعد اطلاعات جانبی) -->
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 sm:py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
 
             <!-- سایدبار راست: فهرست دسترسی سریع پورتال -->
-            <aside class="lg:col-span-2 lg:sticky lg:top-20 space-y-4">
+            <aside class="order-1 lg:order-none lg:col-span-2 lg:sticky lg:top-20 space-y-4">
                 <nav class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg overflow-hidden shadow-xs">
-                    <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800/60 border-b panel-border text-xs font-bold text-brand-navy dark:text-brand-accent">
-                        فهرست بخش‌ها
-                    </div>
-                    <ul class="text-xs font-medium divide-y panel-border">
+                    <button id="menuToggleBtn" type="button" aria-expanded="false"
+                        class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800/60 border-b panel-border text-xs font-bold text-brand-navy dark:text-brand-accent flex items-center justify-between lg:cursor-default">
+                        <span>فهرست بخش‌ها</span>
+                        <svg id="menuChevron" class="w-4 h-4 transition-transform duration-200 lg:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <ul id="sidebarNav" class="hidden lg:block text-xs font-medium divide-y panel-border">
                         <li><a href="#overview" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors nav-link-active">معرفی و مأموریت</a></li>
                         <li><a href="#services" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">خدمات و قراردادها</a></li>
                         <li><a href="#equipment" class="block px-4 py-2.5 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">تجهیزات و زیرساخت</a></li>
@@ -113,8 +117,8 @@
                     </ul>
                 </nav>
 
-                <!-- کارت آمار فشرده -->
-                <div class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-4 space-y-3 text-xs">
+                <!-- کارت آمار فشرده (در موبایل مخفی تا صفحه اصلی شلوغ نشود) -->
+                <div class="hidden lg:block bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-4 space-y-3 text-xs">
                     <div class="font-bold text-brand-navy dark:text-brand-accent border-b panel-border pb-2">شاخص‌های آزمایشگاه</div>
                     <div class="flex justify-between">
                         <span class="text-slate-500 dark:text-slate-400">اساتید مقیم و مدعو:</span>
@@ -132,21 +136,21 @@
             </aside>
 
             <!-- ستون مرکزی: محتوای اصلی آزمایشگاه -->
-            <main class="lg:col-span-7 space-y-5">
+            <main class="order-2 lg:order-none lg:col-span-7 space-y-4 sm:space-y-5">
 
                 <!-- بنر تصویری دانشگاه و معرفی اصلی -->
-                <section id="overview" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg overflow-hidden shadow-xs">
-                    <div class="relative h-56 sm:h-72 bg-brand-navy overflow-hidden">
+                <section id="overview" class="scroll-mt-20 bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg overflow-hidden shadow-xs">
+                    <div class="relative h-48 sm:h-72 bg-brand-navy overflow-hidden">
                         <img src="image_a44c83.jpg"
                              alt="ساختمان دانشگاه جامع انقلاب اسلامی"
                              class="w-full h-full object-cover object-center opacity-95"
                              onerror="this.src='https://placehold.co/1200x500/1B365D/E2E8F0?text=CUIR+University'">
-                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/35 to-transparent flex flex-col justify-end p-5 sm:p-6 text-white">
-                            <span class="text-[11px] font-medium bg-teal-600/90 px-2.5 py-0.5 rounded w-fit mb-2">دانشکده شبکه‌های کامپیوتری</span>
-                            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/95 via-brand-navy/40 to-transparent flex flex-col justify-end p-4 sm:p-6 text-white">
+                            <span class="text-[10px] sm:text-[11px] font-medium bg-teal-600/90 px-2.5 py-0.5 rounded w-fit mb-1.5 sm:mb-2">دانشکده شبکه‌های کامپیوتری</span>
+                            <h1 class="text-lg sm:text-2xl font-extrabold leading-snug">
                                 آزمایشگاه امنیت سایبری و جامعه‌شناسی محاسباتی
                             </h1>
-                            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl">
+                            <p class="text-[11px] sm:text-sm text-slate-200 mt-1 sm:mt-1.5 max-w-2xl line-clamp-2 sm:line-clamp-none">
                                 پیوند میان مهندسی امنیت سایبری، مدل‌سازی محاسباتی و تحلیل رفتار و پویایی‌های اجتماعی در شبکه‌های پیچیده
                             </p>
                         </div>
@@ -154,23 +158,23 @@
 
                     <div class="p-5 sm:p-6 space-y-4 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                         <p>
-                            این آزمایشگاه با رویکردی میان‌رشته‌ای، پژوهش‌های تخصصی در دو محور اصلی <strong>امنیت سایبری</strong> و <strong>جامعه‌شناسی محاسباتی</strong> را دنبال می‌کند. هدف اصلی، تولید دانش کاربردی برای حفاظت از زیرساخت‌های حیاتی در کنار مدل‌سازی ریاضی، محاسباتی و نظریه بازی‌ها برای درک الگوهای تعامل انسانی و پویایی اجماع در شبکه‌های اجتماعی پیچیده است.
+                            <strong>آزمایشگاه شبکه‌های کامپیوتری</strong> با رویکردی پژوهشی و میان‌رشته‌ای، بستر انجام مطالعات تخصصی و پروژه‌های کاربردی در حوزه زیرساخت‌های نوین شبکه را فراهم می‌آورد. مأموریت اصلی این آزمایشگاه، تربیت پژوهشگران متخصص و توسعه دانش فنی در حوزه‌های <strong>امنیت سایبری</strong>، <strong>مجازی‌سازی و شبکه‌های نرم‌افزارمحور</strong> و <strong>جامعه‌شناسی محاسباتی</strong> (تحلیل شبکه‌های اجتماعی پیچیده و مدل‌سازی رفتار جمعی با رویکرد نظریه بازی‌ها) است.
                         </p>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                             <div class="p-3.5 rounded bg-slate-50 dark:bg-slate-800/50 border panel-border">
-                                <span class="text-xs font-bold text-brand-navy dark:text-brand-accent block mb-1">محور اول: امنیت سایبری</span>
+                                <span class="text-xs font-bold text-brand-navy dark:text-brand-accent block mb-1">امنیت سایبری و زیرساخت‌های شبکه</span>
                                 <span class="text-xs text-slate-500 dark:text-slate-400">تشخیص نفوذ، تحلیل پروتکل‌ها، مقاوم‌سازی زیرساخت‌ها و مجازی‌سازی شبکه‌ها</span>
                             </div>
                             <div class="p-3.5 rounded bg-slate-50 dark:bg-slate-800/50 border panel-border">
-                                <span class="text-xs font-bold text-brand-navy dark:text-brand-accent block mb-1">محور دوم: جامعه‌شناسی محاسباتی</span>
-                                <span class="text-xs text-slate-500 dark:text-slate-400">تحلیل شبکه‌های اجتماعی پیچیده، مدل‌سازی رفتار جمعی و نظریه بازی‌های تکاملی</span>
+                                <span class="text-xs font-bold text-brand-navy dark:text-brand-accent block mb-1">جامعه‌شناسی محاسباتی و نظریه بازی‌ها</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">تحلیل شبکه‌های اجتماعی پیچیده، مدل‌سازی رفتار جمعی و پویایی اجماع</span>
                             </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- بخش خدمات و قراردادها -->
-                <section id="services" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                <section id="services" class="scroll-mt-20 bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
                     <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
                         <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">خدمات تخصصی و قراردادهای پژوهشی</h2>
                         <span class="text-[11px] font-mono text-slate-500">SERVICES &amp; CONTRACTS</span>
@@ -181,7 +185,7 @@
                 </section>
 
                 <!-- بخش تجهیزات به همراه تصویر -->
-                <section id="equipment" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                <section id="equipment" class="scroll-mt-20 bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
                     <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
                         <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">تجهیزات و زیرساخت‌های آزمایشگاهی</h2>
                         <span class="text-[11px] font-mono text-slate-500">INFRASTRUCTURE</span>
@@ -192,7 +196,7 @@
                 </section>
 
                 <!-- بخش ارائه‌ها و سمینارها -->
-                <section id="presentations" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                <section id="presentations" class="scroll-mt-20 bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
                     <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
                         <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">ارائه‌ها و سمینارهای علمی</h2>
                         <span class="text-[11px] font-mono text-slate-500">PRESENTATIONS</span>
@@ -203,7 +207,7 @@
                 </section>
 
                 <!-- بخش کارگاه‌های آموزشی -->
-                <section id="workshops" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                <section id="workshops" class="scroll-mt-20 bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
                     <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
                         <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">کارگاه‌های آموزشی</h2>
                         <span class="text-[11px] font-mono text-slate-500">WORKSHOPS</span>
@@ -214,7 +218,7 @@
                 </section>
 
                 <!-- بخش اعضای آزمایشگاه با تب‌بندی ۴ گانه -->
-                <section id="people" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                <section id="people" class="scroll-mt-20 bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b panel-border pb-3 mb-4">
                         <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">اعضای آزمایشگاه</h2>
                         <div class="flex flex-wrap gap-1.5 text-xs" id="peopleTabs">
@@ -230,7 +234,7 @@
                 </section>
 
                 <!-- بخش انتشارات -->
-                <section id="publications" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                <section id="publications" class="scroll-mt-20 bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
                     <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
                         <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">انتشارات و مقالات علمی</h2>
                         <span class="text-[11px] font-mono text-slate-500">PUBLICATIONS</span>
@@ -242,7 +246,7 @@
                 </section>
 
                 <!-- بخش تماس و فرم ارسال پیام -->
-                <section id="contact" class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
+                <section id="contact" class="scroll-mt-20 bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg p-5 sm:p-6 shadow-xs">
                     <div class="flex items-center justify-between border-b panel-border pb-3 mb-4">
                         <h2 class="text-base sm:text-lg font-bold text-brand-navy dark:text-brand-accent">ارتباط با آزمایشگاه</h2>
                         <span class="text-[11px] font-mono text-slate-500">CONTACT</span>
@@ -286,7 +290,7 @@
             </main>
 
             <!-- سایدبار چپ: اطلاعیه‌ها، ساعات پاسخگویی و اطلاعات تماس -->
-            <aside class="lg:col-span-3 lg:sticky lg:top-20 space-y-4">
+            <aside class="order-3 lg:order-none lg:col-span-3 lg:sticky lg:top-20 space-y-4">
                 <!-- بولتین اخبار و اطلاعیه‌ها -->
                 <div class="bg-surface-panel dark:bg-surface-darkPanel border panel-border rounded-lg overflow-hidden shadow-xs">
                     <div class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800/60 border-b panel-border text-xs font-bold text-brand-navy dark:text-brand-accent flex items-center justify-between">
@@ -535,7 +539,66 @@
            تعاملات و فرم ارسال ایمیل
         ===================================================================== */
         window.addEventListener('DOMContentLoaded', () => {
+            // فراخوانی رندر اولیه تمام اطلاعات سایت
             renderAll();
+
+            // مدیریت منوی کشویی فهرست بخش‌ها (در موبایل باز/بسته می‌شود، در دسکتاپ همیشه باز است)
+            const menuToggleBtn = document.getElementById('menuToggleBtn');
+            const sidebarNav = document.getElementById('sidebarNav');
+            const menuChevron = document.getElementById('menuChevron');
+            if (menuToggleBtn && sidebarNav && menuChevron) {
+                menuToggleBtn.addEventListener('click', () => {
+                    if (window.innerWidth >= 1024) return;
+                    const isHidden = sidebarNav.classList.toggle('hidden');
+                    menuToggleBtn.setAttribute('aria-expanded', String(!isHidden));
+                    menuChevron.classList.toggle('rotate-180', !isHidden);
+                });
+            }
+
+            // مدیریت وضعیت فعال (پررنگ بودن) لینک‌های فهرست سمت راست هنگام کلیک و اسکرول
+            const navLinks = document.querySelectorAll('#sidebarNav a');
+            const sections = document.querySelectorAll('main section[id]');
+            let isManualScroll = false;
+            let scrollTimeout;
+
+            function setActiveNav(id) {
+                navLinks.forEach(link => {
+                    const isActive = link.getAttribute('href') === `#${id}`;
+                    link.classList.toggle('nav-link-active', isActive);
+                });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    const targetId = link.getAttribute('href').replace('#', '');
+                    isManualScroll = true;
+                    setActiveNav(targetId);
+                    // بستن منو فقط در نمایش موبایل پس از انتخاب بخش
+                    if (window.innerWidth < 1024 && sidebarNav && menuChevron && menuToggleBtn) {
+                        sidebarNav.classList.add('hidden');
+                        menuToggleBtn.setAttribute('aria-expanded', 'false');
+                        menuChevron.classList.remove('rotate-180');
+                    }
+                    clearTimeout(scrollTimeout);
+                    scrollTimeout = setTimeout(() => {
+                        isManualScroll = false;
+                    }, 800);
+                });
+            });
+
+            function updateActiveOnScroll() {
+                if (isManualScroll) return;
+                const scrollPos = window.scrollY + 120;
+                let currentId = sections[0]?.id;
+                sections.forEach(sec => {
+                    if (sec.offsetTop <= scrollPos) {
+                        currentId = sec.id;
+                    }
+                });
+                if (currentId) setActiveNav(currentId);
+            }
+
+            window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
 
             // تب‌بندی اعضای آزمایشگاه
             const tabs = document.querySelectorAll('.people-tab');
